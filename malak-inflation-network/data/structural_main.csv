@@ -1,0 +1,10 @@
+,0
+n_receivers,23
+n_transmitters,10
+mean_gain_receivers,-0.003175740659202448
+mean_gain_transmitters,0.009417536892399558
+difference,-0.012593277551602005
+permutation_p,0.8721127887211279
+spearman_rho,0.15207219251336898
+spearman_p,0.3982036993589422
+note,

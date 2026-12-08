@@ -1,0 +1,35 @@
+,adf_p,kpss_p,stationary
+Footwear,3.7449605447517916e-27,0.04965826113087205,False
+Women's and girls' apparel,7.375984346284403e-27,0.1,True
+Motor fuel,7.943173756056361e-26,0.1,True
+Men's and boys' apparel,1.0148620515745072e-10,0.01,False
+"Meats, poultry, fish, and eggs",4.649785902480947e-10,0.1,True
+Miscellaneous personal services,9.226954444132252e-09,0.1,True
+Communication,1.4277325238480936e-08,0.1,True
+Utility (piped) gas service,2.128521510751836e-08,0.1,True
+Fruits and vegetables,1.8143616578548642e-07,0.1,True
+Fuel oil and other fuels,3.565534793469392e-07,0.1,True
+Dairy and related products,4.04436176028162e-07,0.1,True
+Public transportation,4.159277281291383e-07,0.1,True
+Lodging away from home,4.6037373664654135e-07,0.1,True
+Electricity,3.7844350631796396e-06,0.1,True
+Used cars and trucks,2.006625599050643e-05,0.1,True
+Nonalcoholic beverages,2.7512446134931e-05,0.04103583690763668,False
+Medical care commodities,9.005990345434732e-05,0.01,False
+Motor vehicle parts and equipment,0.00010377070345449082,0.1,True
+Personal care products,0.00034347294728631156,0.09525069730817422,True
+Cereals and bakery products,0.0008903468479569799,0.1,True
+Rent of primary residence,0.0011972946378843625,0.0809590083920589,True
+Alcoholic beverages,0.001726600494448864,0.1,True
+Medical care services,0.002083878121841921,0.01,False
+Tobacco and smoking products,0.0031840096657992597,0.1,True
+Household furnishings and operations,0.008814864712710169,0.01,False
+New vehicles,0.02443266810937165,0.018343618338889443,False
+Tenants' and household insurance,0.024795412416435594,0.1,True
+Motor vehicle maintenance and repair,0.03936046599568859,0.01,False
+Owners' equivalent rent,0.058190258598486866,0.012913012915126013,False
+Food away from home,0.09479619156063407,0.01,False
+"Water, sewer, and trash collection",0.1090243618738157,0.03361739469239497,False
+Personal care services,0.20578984388392407,0.01,False
+Recreation,0.2357440339333871,0.01,False
+Education,0.48199116825160054,0.01,False

@@ -1,0 +1,66 @@
+==================================================================
+VALIDATING THE CONNECTEDNESS ESTIMATOR ON KNOWN NETWORKS
+==================================================================
+
+1. ALGEBRA
+   independent series, largest off diagonal share : 0.0153  (want < 0.05)
+   every normalized row sums to one               : True
+   -> PASS
+
+2. RECOVERY of a planted chain
+             to   from    net
+Energy    0.613  0.045  0.568
+Services  0.264  0.215  0.049
+Food1     0.160  0.195 -0.036
+Goods     0.058  0.209 -0.151
+Food2     0.046  0.221 -0.175
+Shelter   0.049  0.304 -0.255
+   TCI = 0.198
+   strongest net transmitter : Energy    (want Energy)
+   strongest net receiver    : Shelter  (want Shelter)
+   strongest edges found:
+       Services -> Shelter   0.202
+         Energy -> Food2     0.192
+         Energy -> Food1     0.172
+         Energy -> Goods     0.141
+          Food1 -> Services  0.089
+   -> PASS
+
+3. SPARSE recovery, N=30 series and T=300 months
+   dense VAR(1) would need 900 coefficients from 300 observations
+   ols  : TCI 0.282, planted hubs rank [0, 1, 2] out of 30
+   lasso: TCI 0.146, planted hubs rank [0, 1, 2] out of 30
+   hubs land in the top third under LASSO -> PASS
+
+4. REGIME break detected by rolling TCI
+   mean TCI, calm regime  : 0.308
+   mean TCI, shock regime : 0.445
+   rise                   : +0.137
+   -> PASS
+
+5. FORECAST gains follow the planted structure
+:::::::::: 10 networks
+......
+          rmse_ar  rmse_network  gain_vs_ar  gain_vs_kitchen  p_vs_ar
+category                                                             
+Food2      1.0268        0.9282      0.0961           0.0114   0.0147
+Services   1.1833        1.0890      0.0797           0.0829   0.0325
+Food1      1.1445        1.0620      0.0721           0.0524   0.0299
+Shelter    1.0401        0.9812      0.0566           0.0509   0.0403
+Goods      1.1321        1.0862      0.0405           0.0376   0.0188
+Energy     0.9798        0.9772      0.0026           0.0019   0.4099
+   mean gain, planted receivers    : +0.0761
+   mean gain, planted transmitters : +0.0216
+   Spearman(NET, gain)             : -0.600
+   gain on Food1/Food2 (driven)    : +0.0841  (want clearly > 0)
+   gain on Energy (drives nothing) : +0.0026  (want near 0)
+   -> PASS
+
+==================================================================
+   algebra    PASS
+   recovery   PASS
+   sparse     PASS
+   regime     PASS
+   forecast   PASS
+==================================================================
+ALL CHECKS PASSED
