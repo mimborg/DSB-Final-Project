@@ -1,0 +1,71 @@
+
+====================================================================
+H1  structure of the network
+====================================================================
+TCI  LASSO 0.210   OLS 0.411 (OLS inflated by overfitting a 33 variable VAR)
+
+group level net connectedness:
+                   to   from    net
+Food            0.384  0.136  0.249
+Energy          0.241  0.110  0.131
+Transport       0.328  0.226  0.102
+Other services  0.173  0.128  0.045
+Shelter         0.163  0.186 -0.023
+Other goods     0.042  0.068 -0.026
+Household       0.167  0.200 -0.033
+Medical         0.064  0.108 -0.044
+Apparel         0.123  0.172 -0.049
+Food services   0.072  0.424 -0.352
+
+category ranking agreement LASSO vs OLS, Spearman 0.764
+
+group net, main vs common factor removed:
+                 main  common factor removed
+Energy          0.131                  0.109
+Food            0.249                  0.240
+Food services  -0.352                 -0.367
+Apparel        -0.049                 -0.016
+Transport       0.102                  0.128
+Household      -0.033                 -0.038
+Shelter        -0.023                 -0.015
+Medical        -0.044                 -0.041
+Other goods    -0.026                 -0.027
+Other services  0.045                  0.027
+Spearman 0.915
+
+====================================================================
+H2  connectedness over time
+====================================================================
+224 windows, 2008-01 to 2026-10
+range 0.279 to 0.451, peak 2023-11
+                             mean    max      n
+2008-2010 financial crisis  0.322  0.354   36.0
+2011-2019 calm              0.328  0.362  108.0
+2020-2023 pandemic surge    0.399  0.451   48.0
+2024-2026 recent            0.424  0.438   32.0
+
+surge vs calm: 0.399 vs 0.328, rise +0.071
+Mann-Whitney p = 2.12e-18  (windows overlap, so this describes the gap rather than providing independent evidence)
+
+====================================================================
+H3  out of sample forecasting
+====================================================================
+ horizon  k  mean_gain_vs_ar  median_gain  beat_ar  beat_random_peers  sig_raw  sig_fdr  n  gain_receivers  gain_transmitters  H3_difference  H3_perm_p  spearman_rho
+       1  1           0.0051       0.0004       18                 24        7        3 33          0.0041             0.0075        -0.0034     0.6941        0.0545
+       1  3           0.0006       0.0028       19                 23        4        0 33         -0.0032             0.0094        -0.0126     0.8721        0.1521
+       3  1           0.0058       0.0046       20                 25        7        2 33          0.0034             0.0113        -0.0080     0.9145        0.2921
+       3  3           0.0076       0.0037       21                 22        6        0 33          0.0057             0.0119        -0.0062     0.7802        0.1798
+       6  1          -0.0003      -0.0000       16                 18        2        0 33          0.0004            -0.0019         0.0023     0.2771       -0.0381
+       6  3           0.0041       0.0027       21                 16        3        0 33          0.0046             0.0028         0.0019     0.4180       -0.0759
+
+H3 predicted that net receivers gain MORE. Across every configuration the difference is near zero and mostly the wrong sign. H3 is rejected.
+
+network chosen peers versus randomly chosen peers:
+   h=1 k=1: 24/33 (73%)  binomial p = 0.0068
+   h=1 k=3: 23/33 (70%)  binomial p = 0.0175
+   h=3 k=1: 25/33 (76%)  binomial p = 0.0023
+   h=3 k=3: 22/33 (67%)  binomial p = 0.0401
+   h=6 k=1: 18/33 (55%)  binomial p = 0.3642
+   h=6 k=3: 16/33 (48%)  binomial p = 0.6358
+
+figures written to figures/
